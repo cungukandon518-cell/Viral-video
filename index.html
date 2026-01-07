@@ -1,1 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Player - Stream</title>
+    <style>
+        body {
+            background-color: #0f0f0f;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+        }
 
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: #1e1e1e;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.8);
+            margin-top: 20px;
+        }
+
+        /* Container Video */
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            background: #000;
+            aspect-ratio: 16 / 9;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* Overlay Iklan (Menutup Video sebelum diklik) */
+        .ad-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .play-icon {
+            font-size: 60px;
+            color: white;
+            filter: drop-shadow(0 0 10px rgba(0,0,0,0.5));
+        }
+
+        .content-details {
+            padding: 15px;
+        }
+
+        .video-title {
+            font-size: 1.1rem;
+            margin: 0 0 10px 0;
+            font-weight: bold;
+        }
+
+        .stats {
+            display: flex;
+            gap: 15px;
+            font-size: 0.8rem;
+            color: #aaaaaa;
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+
+        /* Tombol Download/Watch dengan Direct Link */
+        .btn-action {
+            display: block;
+            text-align: center;
+            background: #ff0000; /* Warna merah ala YouTube */
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-action:hover {
+            background: #cc0000;
+        }
+
+        .ad-banner {
+            margin: 15px 0;
+            width: 100%;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ad-banner">
+        </div>
+
+    <div class="container">
+        <div class="video-wrapper">
+            <div class="ad-overlay" onclick="window.open('URL_DIRECT_LINK_ADSTERRA', '_blank');">
+                <div class="play-icon">▶️</div>
+            </div>
+
+            <video controls poster="https://via.placeholder.com/500x280/1a1a1a/ffffff?text=Loading+Video...">
+                <source src="https://raw.githubusercontent.com/USERNAME/REPO_NAME/main/viral-video.mp4" type="video/mp4">
+                Browser Anda tidak mendukung tag video.
+            </video>
+        </div>
+
+        <div class="content-details">
+            <h1 class="video-title">[Doodshare] Abege China Imut Omek</h1>
+            <div class="stats">
+                <span>01:42</span>
+                <span>31.37 MB</span>
+                <span>2026-01-07</span>
+            </div>
+
+            <a href="URL_DIRECT_LINK_ADSTERRA" target="_blank" class="btn-action">
+                DOWNLOAD FULL HD
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Logika sederhana: Saat overlay diklik, ia akan hilang dan video bisa diputar
+        const overlay = document.querySelector('.ad-overlay');
+        const video = document.querySelector('video');
+
+        overlay.addEventListener('click', () => {
+            overlay.style.display = 'none';
+            video.play();
+        });
+    </script>
+
+</body>
+  </html>
+              
